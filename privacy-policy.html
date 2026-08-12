@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — Endless Fitness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #14181F;
+    --bg-raised: #1B212B;
+    --bg-inset: #0F1319;
+    --line: #2A3240;
+    --text: #EDEEF0;
+    --text-dim: #7C8592;
+    --text-faint: #4C5563;
+    --accent: #3DDC84;
+    --accent-dim: #234634;
+    --accent-glow: rgba(61,220,132,0.14);
+    --amber: #F2A93B;
+    --amber-dim: #4A3A1E;
+    --violet: #8E8CF0;
+    --violet-dim: #2C2A4A;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection{ background: var(--accent-glow); color: var(--accent); }
+
+  a{ color: var(--accent); text-decoration: none; }
+  a:hover{ text-decoration: underline; }
+
+  a:focus-visible,
+  button:focus-visible,
+  .navlink:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  /* ---------- Layout shell ---------- */
+  .shell{
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 900px){
+    .shell{ grid-template-columns: 1fr; }
+  }
+
+  /* ---------- Sidebar ---------- */
+  .sidebar{
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 40px 28px 40px 32px;
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+  }
+
+  @media (max-width: 900px){
+    .sidebar{
+      position: relative;
+      height: auto;
+      border-right: none;
+      border-bottom: 1px solid var(--line);
+      padding: 28px 24px;
+    }
+  }
+
+  .brand{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-mark{
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(150deg, var(--accent), #23A85C);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 1px rgba(61,220,132,0.25), 0 6px 16px -6px rgba(61,220,132,0.55);
+  }
+
+  .brand-mark svg{ width: 18px; height: 18px; }
+
+  .brand-name{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 15.5px;
+    letter-spacing: 0.01em;
+    color: var(--text);
+  }
+
+  .brand-sub{
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--text-faint);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 1px;
+  }
+
+  .doc-meta{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px;
+    background: var(--bg-inset);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+
+  .doc-meta-row{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 12px;
+  }
+
+  .doc-meta-label{
+    color: var(--text-faint);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 10.5px;
+  }
+
+  .doc-meta-value{ color: var(--text-dim); font-weight: 500; }
+
+  .status-live{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .status-dot{
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+  }
+
+  /* Section nav styled like a stat/tracker list */
+  .navgroup-label{
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-faint);
+    margin-bottom: 10px;
+    padding-left: 2px;
+  }
+
+  .navlist{
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .navlink{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    color: var(--text-dim);
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .navlink:hover{
+    background: var(--bg-raised);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .navlink .nav-icon{
+    width: 15px; height: 15px;
+    flex-shrink: 0;
+    opacity: 0.75;
+  }
+
+  .legend{
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding-top: 6px;
+    border-top: 1px solid var(--line);
+  }
+
+  .legend-item{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    color: var(--text-faint);
+  }
+
+  .legend-chip{
+    width: 8px; height: 8px;
+    border-radius: 2.5px;
+    flex-shrink: 0;
+  }
+
+  .sidebar-footer{
+    margin-top: auto;
+    padding-top: 20px;
+    font-size: 11px;
+    color: var(--text-faint);
+    line-height: 1.5;
+  }
+
+  /* ---------- Main content ---------- */
+  main{
+    padding: 64px 56px 120px;
+    max-width: 760px;
+  }
+
+  @media (max-width: 900px){
+    main{ padding: 48px 24px 100px; }
+  }
+
+  .eyebrow{
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .eyebrow::before{
+    content: '';
+    display: block;
+    width: 22px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1{
+    font-family: var(--font-display);
+    font-size: clamp(34px, 5vw, 50px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    margin-bottom: 18px;
+  }
+
+  .intro{
+    font-size: 16.5px;
+    color: var(--text-dim);
+    max-width: 58ch;
+    margin-bottom: 44px;
+  }
+
+  .intro strong{ color: var(--text); font-weight: 600; }
+
+  section{
+    padding-top: 56px;
+    margin-top: 8px;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 24px;
+  }
+
+  section:first-of-type{
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .section-head{
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .section-icon{
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-icon svg{ width: 18px; height: 18px; stroke: var(--accent); }
+
+  h2{
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+
+  .section-dek{
+    font-size: 13.5px;
+    color: var(--text-faint);
+  }
+
+  p{ color: var(--text-dim); margin-bottom: 16px; font-size: 15px; }
+
+  p:last-child{ margin-bottom: 0; }
+
+  h3{
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin: 28px 0 12px;
+  }
+
+  /* ---------- Data badge cards (signature element) ---------- */
+  .data-grid{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 20px 0 4px;
+  }
+
+  .data-card{
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: start;
+    gap: 14px;
+    padding: 16px 18px;
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
+  @media (max-width: 560px){
+    .data-card{
+      grid-template-columns: 1fr;
+    }
+    .pill{ justify-self: flex-start; }
+  }
+
+  .data-card-icon{
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .data-card-icon svg{ width: 15px; height: 15px; }
+
+  .data-card-title{
+    font-weight: 600;
+    color: var(--text);
+    font-size: 14.5px;
+    margin-bottom: 3px;
+  }
+
+  .data-card-desc{
+    font-size: 13.5px;
+    color: var(--text-faint);
+    line-height: 1.55;
+  }
+
+  /* Pills = badge system, echoing the app's own badge mechanic */
+  .pill{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 100px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    height: fit-content;
+  }
+
+  .pill-dot{ width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+  .pill-server{ background: var(--accent-dim); color: var(--accent); border: 1px solid rgba(61,220,132,0.3); }
+  .pill-server .pill-dot{ background: var(--accent); }
+
+  .pill-device{ background: var(--violet-dim); color: var(--violet); border: 1px solid rgba(142,140,240,0.32); }
+  .pill-device .pill-dot{ background: var(--violet); }
+
+  .pill-third{ background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(242,169,59,0.32); }
+  .pill-third .pill-dot{ background: var(--amber); }
+
+  .icon-server{ background: var(--accent-dim); }
+  .icon-server svg{ stroke: var(--accent); }
+  .icon-device{ background: var(--violet-dim); }
+  .icon-device svg{ stroke: var(--violet); }
+  .icon-third{ background: var(--amber-dim); }
+  .icon-third svg{ stroke: var(--amber); }
+
+  /* ---------- Callout / spotlight panels ---------- */
+  .callout{
+    display: flex;
+    gap: 14px;
+    padding: 18px 20px;
+    border-radius: 12px;
+    margin: 22px 0;
+  }
+
+  .callout svg{ width: 19px; height: 19px; flex-shrink: 0; margin-top: 1px; }
+
+  .callout-title{ font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+  .callout p{ font-size: 13.5px; margin-bottom: 0; }
+
+  .callout-device{
+    background: rgba(142,140,240,0.08);
+    border: 1px solid rgba(142,140,240,0.28);
+  }
+  .callout-device svg{ stroke: var(--violet); }
+  .callout-device .callout-title{ color: var(--violet); }
+  .callout-device p{ color: #C3C2F3; }
+
+  .callout-amber{
+    background: rgba(242,169,59,0.08);
+    border: 1px solid rgba(242,169,59,0.28);
+  }
+  .callout-amber svg{ stroke: var(--amber); }
+  .callout-amber .callout-title{ color: var(--amber); }
+  .callout-amber p{ color: #F0CE94; }
+
+  /* ---------- Usage list ---------- */
+  .use-list{
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 20px 0 4px;
+  }
+
+  .use-list li{
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14.5px;
+    color: var(--text-dim);
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .use-list li:last-child{ border-bottom: none; padding-bottom: 0; }
+
+  .use-list svg{
+    width: 15px; height: 15px;
+    stroke: var(--accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ---------- Third-party rows ---------- */
+  .party-row{
+    display: flex;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .party-row:last-child{ border-bottom: none; }
+
+  .party-mark{
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text-dim);
+  }
+
+  .party-name{ font-weight: 600; color: var(--text); font-size: 14.5px; margin-bottom: 4px; }
+  .party-desc{ font-size: 13.5px; color: var(--text-faint); }
+
+  /* ---------- Rights grid ---------- */
+  .rights-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0 4px;
+  }
+
+  @media (max-width: 640px){
+    .rights-grid{ grid-template-columns: 1fr; }
+  }
+
+  .right-card{
+    padding: 18px;
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
+  .right-card svg{ width: 18px; height: 18px; stroke: var(--accent); margin-bottom: 10px; }
+  .right-card-title{ font-weight: 600; font-size: 14px; margin-bottom: 6px; color: var(--text); }
+  .right-card-desc{ font-size: 13px; color: var(--text-faint); line-height: 1.55; }
+
+  /* ---------- Retention timeline ---------- */
+  .timeline{
+    display: flex;
+    flex-direction: column;
+    margin: 22px 0 4px;
+  }
+
+  .tl-row{
+    display: grid;
+    grid-template-columns: 100px auto 1fr;
+    gap: 16px;
+    align-items: center;
+    padding: 14px 0;
+  }
+
+  .tl-time{
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--accent);
+    text-align: right;
+    font-weight: 500;
+  }
+
+  .tl-line{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    align-self: stretch;
+  }
+
+  .tl-node{
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+    flex-shrink: 0;
+  }
+
+  .tl-stem{
+    width: 1px;
+    flex: 1;
+    background: var(--line);
+    margin: 4px 0;
+  }
+
+  .tl-row:last-child .tl-stem{ display: none; }
+
+  .tl-content{ font-size: 14px; color: var(--text-dim); padding-bottom: 4px; }
+  .tl-content strong{ color: var(--text); font-weight: 600; }
+
+  /* ---------- Contact card ---------- */
+  .contact-card{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 26px 28px;
+    background: linear-gradient(135deg, var(--bg-raised), var(--bg-inset));
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    margin-top: 22px;
+  }
+
+  .contact-card-title{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+
+  .contact-card-desc{ font-size: 13.5px; color: var(--text-faint); max-width: 42ch; }
+
+  .btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    background: var(--accent);
+    color: #0B1510;
+    font-weight: 600;
+    font-size: 13.5px;
+    border-radius: 9px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .btn:hover{
+    text-decoration: none;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px -6px rgba(61,220,132,0.55);
+  }
+
+  .btn svg{ width: 15px; height: 15px; }
+
+  /* ---------- Footer note ---------- */
+  .footnote{
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--text-faint);
+    line-height: 1.7;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    .btn{ transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0B1510" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6.5 6.5 17.5 17.5"/>
+          <path d="M6.5 17.5 17.5 6.5"/>
+          <path d="M4 4v3M4 4h3M20 20v-3M20 20h-3" opacity="0"/>
+          <circle cx="12" cy="12" r="9"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">Endless Fitness</div>
+        <div class="brand-sub">Privacy Policy</div>
+      </div>
+    </div>
+
+    <div class="doc-meta">
+      <div class="doc-meta-row">
+        <span class="doc-meta-label">Last updated</span>
+        <span class="doc-meta-value">Aug 2026</span>
+      </div>
+      <div class="doc-meta-row">
+        <span class="doc-meta-label">Status</span>
+        <span class="status-live"><span class="status-dot"></span>In effect</span>
+      </div>
+    </div>
+
+    <nav>
+      <div class="navgroup-label">On this page</div>
+      <ul class="navlist">
+        <li><a class="navlink" href="#server-data">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><circle cx="7.5" cy="7" r=".6" fill="currentColor" stroke="none"/><circle cx="7.5" cy="17" r=".6" fill="currentColor" stroke="none"/></svg>
+          Stored on our servers
+        </a></li>
+        <li><a class="navlink" href="#device-data">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg>
+          Stored on your device
+        </a></li>
+        <li><a class="navlink" href="#motion">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>
+          Motion sensor access
+        </a></li>
+        <li><a class="navlink" href="#usage">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5M4 19h16M8 15l3-3 2.5 2.5L18 9"/></svg>
+          How we use it
+        </a></li>
+        <li><a class="navlink" href="#third-party">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="12" r="3.2"/><circle cx="17" cy="7" r="3.2"/><circle cx="17" cy="17" r="3.2"/><path d="M9.7 10.6l4.6-2.2M9.7 13.4l4.6 2.2"/></svg>
+          Third-party services
+        </a></li>
+        <li><a class="navlink" href="#rights">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9.5 12l1.8 1.8L15 9.8"/></svg>
+          Your rights &amp; control
+        </a></li>
+        <li><a class="navlink" href="#retention">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+          Data retention
+        </a></li>
+        <li><a class="navlink" href="#contact">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>
+          Contact
+        </a></li>
+      </ul>
+    </nav>
+
+    <div class="legend">
+      <div class="legend-item"><span class="legend-chip" style="background:var(--accent)"></span> Server-side storage</div>
+      <div class="legend-item"><span class="legend-chip" style="background:var(--violet)"></span> On-device only</div>
+      <div class="legend-item"><span class="legend-chip" style="background:var(--amber)"></span> Third-party processor</div>
+    </div>
+
+    <div class="sidebar-footer">
+      This page summarizes how Endless Fitness handles your data. Using the app means you agree to the practices described here.
+    </div>
+  </aside>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main>
+    <div class="eyebrow">Data &amp; privacy</div>
+    <h1>Privacy Policy</h1>
+    <p class="intro">
+      Endless Fitness is committed to <strong>transparency</strong>. This policy explains exactly what data we collect, why we collect it, where it's stored, and the control you have over it — mapped out below the same way we map your progress in the app.
+    </p>
+
+    <!-- SERVER DATA -->
+    <section id="server-data">
+      <div class="section-head">
+        <div class="section-icon icon-server">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><circle cx="7.5" cy="7" r=".6" fill="currentColor" stroke="none"/><circle cx="7.5" cy="17" r=".6" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <div>
+          <h2>Data we store on our servers</h2>
+          <div class="section-dek">Kept in your account so your progress persists across devices</div>
+        </div>
+      </div>
+
+      <div class="data-grid">
+
+        <div class="data-card">
+          <div class="data-card-icon icon-server"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg></div>
+          <div>
+            <div class="data-card-title">Account info</div>
+            <div class="data-card-desc">Your name and email address, used for login and identification.</div>
+          </div>
+          <span class="pill pill-server"><span class="pill-dot"></span>Server</span>
+        </div>
+
+        <div class="data-card">
+          <div class="data-card-icon icon-server"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l3-3 2.5 2.5L18 9"/></svg></div>
+          <div>
+            <div class="data-card-title">Fitness stats</div>
+            <div class="data-card-desc">XP, level, streaks, badges, and workout/meal counts.</div>
+          </div>
+          <span class="pill pill-server"><span class="pill-dot"></span>Server</span>
+        </div>
+
+        <div class="data-card">
+          <div class="data-card-icon icon-server"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="16" rx="2.2"/><path d="M3.5 9.5h17"/><path d="M8 3v3M16 3v3"/></svg></div>
+          <div>
+            <div class="data-card-title">Daily check-ins</div>
+            <div class="data-card-desc">Weight, mood, energy level, workout/meal completion, and any notes you choose to enter.</div>
+          </div>
+          <span class="pill pill-server"><span class="pill-dot"></span>Server</span>
+        </div>
+
+        <div class="data-card">
+          <div class="data-card-icon icon-server"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4l3 2"/></svg></div>
+          <div>
+            <div class="data-card-title">Goals</div>
+            <div class="data-card-desc">Your starting and target weight.</div>
+          </div>
+          <span class="pill pill-server"><span class="pill-dot"></span>Server</span>
+        </div>
+
+        <div class="data-card">
+          <div class="data-card-icon icon-server"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l1.8 4.6 4.9.4-3.7 3.2 1.2 4.8L12 13l-4.2 2.5 1.2-4.8-3.7-3.2 4.9-.4z"/></svg></div>
+          <div>
+            <div class="data-card-title">Plans</div>
+            <div class="data-card-desc">AI-generated workout and meal plans saved to your account.</div>
+          </div>
+          <span class="pill pill-server"><span class="pill-dot"></span>Server</span>
+        </div>
+
+        <div class="data-card">
+          <div class="data-card-icon icon-server"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v13H8l-4 4z"/></svg></div>
+          <div>
+            <div class="data-card-title">Support tickets</div>
+            <div class="data-card-desc">Subject, message, and category, if you contact us.</div>
+          </div>
+          <span class="pill pill-server"><span class="pill-dot"></span>Server</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- DEVICE DATA -->
+    <section id="device-data">
+      <div class="section-head">
+        <div class="section-icon icon-device">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg>
+        </div>
+        <div>
+          <h2>Data stored only on your device</h2>
+          <div class="section-dek">Never touches our servers</div>
+        </div>
+      </div>
+
+      <div class="data-card" style="margin-bottom: 4px;">
+        <div class="data-card-icon icon-device"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19c2-6 4-9 8-9s6 3 8 9"/><circle cx="12" cy="7" r="2.4"/></svg></div>
+        <div>
+          <div class="data-card-title">Step count &amp; step goal</div>
+          <div class="data-card-desc">Stored locally in your browser storage and never sent to our servers. They reset automatically each day and are cleared if you clear browser data.</div>
+        </div>
+        <span class="pill pill-device"><span class="pill-dot"></span>On-device</span>
+      </div>
+
+      <div class="callout callout-device">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8.5 4.5v6c0 5-3.5 8-8.5 9.5-5-1.5-8.5-4.5-8.5-9.5v-6z"/><path d="M9.5 12l1.8 1.8L15 9.8"/></svg>
+        <div>
+          <div class="callout-title">Why this matters</div>
+          <p>Because step data never leaves your device, it isn't part of your account and won't transfer if you switch phones or clear your browser.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOTION SENSOR -->
+    <section id="motion">
+      <div class="section-head">
+        <div class="section-icon icon-device">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>
+        </div>
+        <div>
+          <h2>Motion sensor access</h2>
+          <div class="section-dek">How your step tracker works under the hood</div>
+        </div>
+      </div>
+
+      <p>The step tracker uses your device's accelerometer to detect walking. This motion data is processed in real time on your device to count steps — the raw sensor readings are <strong style="color:var(--text)">never stored or transmitted</strong>. Only the step total is saved locally.</p>
+
+      <div class="callout callout-amber">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v9M12 17.5v.01"/><path d="M10.3 3.2 2.6 17a1.8 1.8 0 0 0 1.6 2.7h15.6a1.8 1.8 0 0 0 1.6-2.7L13.7 3.2a1.8 1.8 0 0 0-3.4 0z"/></svg>
+        <div>
+          <div class="callout-title">You're in control</div>
+          <p>You can revoke sensor permission at any time in your device settings — step tracking will simply stop.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- USAGE -->
+    <section id="usage">
+      <div class="section-head">
+        <div class="section-icon icon-server">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l3-3 2.5 2.5L18 9"/></svg>
+        </div>
+        <div>
+          <h2>How we use your data</h2>
+          <div class="section-dek">Every use ties back to something you see in the app</div>
+        </div>
+      </div>
+
+      <ul class="use-list">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+          <span>To personalize AI-generated workout and meal plans based on your goals and check-ins.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+          <span>To track streaks, XP, levels, and unlock achievement badges.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+          <span>To display your progress history and weight trends over time.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+          <span>To rank you on the leaderboard — first name and stats only, no email shown.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+          <span>To respond to support requests.</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- THIRD PARTY -->
+    <section id="third-party">
+      <div class="section-head">
+        <div class="section-icon icon-third">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="12" r="3.2"/><circle cx="17" cy="7" r="3.2"/><circle cx="17" cy="17" r="3.2"/><path d="M9.7 10.6l4.6-2.2M9.7 13.4l4.6 2.2"/></svg>
+        </div>
+        <div>
+          <h2>Third-party services</h2>
+          <div class="section-dek">Who else touches your data, and why</div>
+        </div>
+      </div>
+
+      <div class="party-row">
+        <div class="party-mark">S</div>
+        <div>
+          <div class="party-name">Stripe <span class="pill pill-third" style="margin-left:6px;"><span class="pill-dot"></span>Third-party</span></div>
+          <div class="party-desc">Processes subscription payments. We never see or store your card details — Stripe handles all payment data securely.</div>
+        </div>
+      </div>
+
+      <div class="party-row">
+        <div class="party-mark">AI</div>
+        <div>
+          <div class="party-name">AI providers <span class="pill pill-third" style="margin-left:6px;"><span class="pill-dot"></span>Third-party</span></div>
+          <div class="party-desc">Used to generate workout and meal plans. Your fitness goals and check-in data are sent as context to generate personalized plans.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHTS -->
+    <section id="rights">
+      <div class="section-head">
+        <div class="section-icon icon-server">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9.5 12l1.8 1.8L15 9.8"/></svg>
+        </div>
+        <div>
+          <h2>Your rights &amp; control</h2>
+          <div class="section-dek">What you can see, change, or remove — anytime</div>
+        </div>
+      </div>
+
+      <div class="rights-grid">
+        <div class="right-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+          <div class="right-card-title">View your data</div>
+          <div class="right-card-desc">All your stats, check-ins, and history are visible in the app at any time.</div>
+        </div>
+        <div class="right-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 7h16M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7M6 7l1 13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-13"/></svg>
+          <div class="right-card-title">Delete your data</div>
+          <div class="right-card-desc">Use "Delete Account" in Profile to permanently erase all your data — stats, check-ins, plans, and history.</div>
+        </div>
+        <div class="right-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          <div class="right-card-title">Export</div>
+          <div class="right-card-desc">Contact support to request a copy of your data.</div>
+        </div>
+        <div class="right-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4.9 4.9l14.2 14.2"/><path d="M12 4v3M12 18.5v.01M3 12h3M18 12h2.5M6.3 6.3a8.5 8.5 0 0 0 0 11.4"/></svg>
+          <div class="right-card-title">Opt out of sensors</div>
+          <div class="right-card-desc">Deny motion permission in your device settings to disable step tracking.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RETENTION -->
+    <section id="retention">
+      <div class="section-head">
+        <div class="section-icon icon-server">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+        </div>
+        <div>
+          <h2>Data retention</h2>
+          <div class="section-dek">What happens, and when</div>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-row">
+          <div class="tl-time">While active</div>
+          <div class="tl-line"><div class="tl-node"></div><div class="tl-stem"></div></div>
+          <div class="tl-content">Your data is kept for as long as your <strong>account is active</strong>.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-time">Within 24 hrs</div>
+          <div class="tl-line"><div class="tl-node"></div><div class="tl-stem"></div></div>
+          <div class="tl-content">When you delete your account, all associated fitness data is <strong>permanently removed from our servers</strong>.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-time">On device</div>
+          <div class="tl-line"><div class="tl-node"></div></div>
+          <div class="tl-content">Step data stored on your device is cleared when you <strong>delete browser data or uninstall the app</strong>.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-head">
+        <div class="section-icon icon-server">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <div class="section-dek">Questions about your data?</div>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div>
+          <div class="contact-card-title">We're here to help</div>
+          <div class="contact-card-desc">Visit the Support page to submit a privacy-related inquiry and our team will respond promptly.</div>
+        </div>
+        <a href="#" class="btn">
+          Go to Support
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <div class="footnote">
+        By using Endless Fitness, you agree to this privacy policy. We may update it periodically; significant changes will be highlighted in the app. Last updated August 2026.
+      </div>
+    </section>
+
+  </main>
+</div>
+
+</body>
+</html>
